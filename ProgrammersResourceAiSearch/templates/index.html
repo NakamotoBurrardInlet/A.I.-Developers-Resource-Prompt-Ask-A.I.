@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming AI Resource</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Programming AI Resource</h1>
+            <p>Your AI-powered thesaurus, dictionary, and developer toolkit.</p>
+        </header>
+
+        <form action="/process" method="post" id="main-form">
+            <div class="input-area">
+                <label for="user_input">Enter Your Query, Code, or Error Message:</label>
+                <textarea name="user_input" id="user_input" rows="10" placeholder="e.g., 'What is polymorphism?', 'def my_func(n): ...', 'TypeError: 'NoneType' object is not iterable'" required></textarea>
+            </div>
+
+            <div class="action-grid">
+                <p>Select an Action:</p>
+                {% for key, title in actions.items() %}
+                    <button type="submit" name="action" value="{{ key }}">{{ title }}</button>
+                {% endfor %}
+            </div>
+        </form>
+
+        <footer>
+            <p>Powered by Google Gemini</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Response</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Response</h1>
+        </header>
+
+        <div class="result-box">
+            <h2>Your Request</h2>
+            <p><strong>Action:</strong> {{ action }}</p>
+            <div class="user-query">
+                <pre><code>{{ user_input }}</code></pre>
+            </div>
+        </div>
+
+        <div class="result-box">
+            <h2>Gemini's Response</h2>
+            <div class="ai-response">
+                {{ response|safe }}
+            </div>
+        </div>
+
+        <a href="/" class="back-link">&larr; Ask Something Else</a>
+
+        <footer>
+            <p>Powered by Google Gemini</p>
+        </footer>
+    </div>
+</body>
+</html>
